@@ -82,7 +82,6 @@ public class HighLightGuideComponent {
                 Hilog.info(0x0000, "HighLightGuide",
                     "change component mask visible state, current: ${this.isShowGuideMask} changeTo: ${newMaskVisibleState}"
                 )
-
                 // 更新UI，控制蒙版组件是否显示/移除
                 this.isShowGuideMask = newMaskVisibleState
             }
@@ -439,7 +438,9 @@ public class HighLightGuideComponent {
             return
         }
         // 高亮区域的点击事件
-        this.highLightEvent(this.currentPage, true, event, Option<CanvasRenderingContext2D>.None)
+        if(this.currentPage.isSome()) {
+            this.highLightEvent(this.currentPage, true, event, Option<CanvasRenderingContext2D>.None)
+        }
     }
 
     /**
@@ -447,6 +448,7 @@ public class HighLightGuideComponent {
      */
     private func guideMaskDisAppear(): Unit {
         this.canvasAlready = false
+        this.currentHLIndicator = this.currentHLIndicatorNull
         if (let Some(exitAnimationResult) <- this.exitAnimationResult) {
             exitAnimationResult.cancel()
             this.exitAnimationResult = Option<AnimatorResult>.None
@@ -456,6 +458,8 @@ public class HighLightGuideComponent {
             this.enterAnimationResult = Option<AnimatorResult>.None
         }
     }
+    @Builder
+    private func currentHLIndicatorNull(){}
 
     /**
      * 高亮区域的事件：包含点击事件，绘制高亮区域
@@ -539,7 +543,7 @@ public class HighLightGuideComponent {
             return
         }
         //UI 未支持 todo
-        //context2d.clearRect(0, 0, context2d.width, context2d.height)
+        context2d.clearRect(0, 0, 400, 1024 /*context2d.width, context2d.height*/)
         let maskColor: UInt32 = pageInfo().getBackgroundColor()
 
         // 绘制全屏蒙版
@@ -624,3 +628,4 @@ extend<T> Option<T> {
         this.getOrThrow()
     }
 }
+
