@@ -128,7 +128,7 @@ public class GuidePage {
      * @param enterAnimation 引导页进入动画
      * @returns 当前引导页
      */
-    public func setEnterAnimation(enterAnimation: AnimatorOptions): GuidePage {
+    public func setEnterAnimation(enterAnimation: ?AnimatorOptions): GuidePage {
         this.enterAnimation = enterAnimation
         return this
     }
@@ -146,7 +146,7 @@ public class GuidePage {
      * @param exitAnimation 引导页的退出动画
      * @returns 当前引导页
      */
-    public func setExitAnimation(exitAnimation: AnimatorOptions): GuidePage {
+    public func setExitAnimation(exitAnimation: ?AnimatorOptions): GuidePage {
         this.exitAnimation = exitAnimation
         return this
     }
@@ -198,7 +198,7 @@ public class GuidePage {
      * @param indicator 引导层插槽，对应@Builder注解修饰的布局
      * @returns 引导层布局
      */
-    public func setHighLightIndicator(indicator: (CustomView) -> ViewBuilder): GuidePage {
+    public func setHighLightIndicator(indicator: ?(CustomView) -> ViewBuilder): GuidePage {
         this.highLightIndicator = indicator
         return this
     }

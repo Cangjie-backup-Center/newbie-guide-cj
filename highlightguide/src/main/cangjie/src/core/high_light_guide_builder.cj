@@ -30,6 +30,9 @@ public class HighLightGuideBuilder {
         this.label = label
         return this
     }
+    public func getLabel(): String {
+        return this.label
+    }
 
     /**
      * 设置引导页的显示次数
@@ -67,7 +70,7 @@ public class HighLightGuideBuilder {
      * @param listener 状态监听器
      * @returns 引导页组件的配置项
      */
-    public func setOnGuideChangedListener(listener: OnGuideChangedListener): HighLightGuideBuilder {
+    public func setOnGuideChangedListener(listener: ?OnGuideChangedListener): HighLightGuideBuilder {
         this.visibleStateChangeListener = listener
         return this
     }
@@ -77,7 +80,7 @@ public class HighLightGuideBuilder {
      * @param listener 页面切换监听器
      * @returns 引导页组件的配置项
      */
-    public func setOnPageChangedListener(listener: OnPageChangedListener): HighLightGuideBuilder {
+    public func setOnPageChangedListener(listener: ?OnPageChangedListener): HighLightGuideBuilder {
         this.pageChangedListener = listener
         return this
     }

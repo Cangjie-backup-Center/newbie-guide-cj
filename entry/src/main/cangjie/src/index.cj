@@ -77,7 +77,7 @@ class EntryView {
                     => Router.push(url: "SixthMultiGuidePage")
                 })
                 Button("参数输入页").onClick({
-                    => Router.push(url: "")
+                    => Router.push(url: "InputGuideParams")
                 })
             }.position(x: 0.percent, y: 40.percent)
         }.alignItems(HorizontalAlign.Start).width(100.percent).height(100.percent)

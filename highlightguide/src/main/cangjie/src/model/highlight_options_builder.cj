@@ -15,7 +15,7 @@ public class HighLightOptionsBuilder {
      * @param listener 点击事件回调
      * @returns 额外配置构建类
      */
-    public func setOnClickListener(listener: OnClickListener): HighLightOptionsBuilder {
+    public func setOnClickListener(listener: ?OnClickListener): HighLightOptionsBuilder {
         this.options.onClickListener = listener
         return this
     }
@@ -25,7 +25,7 @@ public class HighLightOptionsBuilder {
      * @param listener 重绘高亮区域图形的监听
      * @returns 额外配置构建类
      */
-    public func setOnHighLightDrewListener(listener: OnHighLightDrewListener): HighLightOptionsBuilder {
+    public func setOnHighLightDrewListener(listener: ?OnHighLightDrewListener): HighLightOptionsBuilder {
         this.options.onHighLightDrewListener = listener
         return this
     }
