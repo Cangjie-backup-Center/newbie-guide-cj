@@ -55,11 +55,9 @@ public class GuidePage {
      * @param highLight 高亮区域
      * @param shape 高亮区域形状
      * @param round 圆角矩形的圆角弧度，只在shape为HighLightShape.ROUND_RECTANGLE时有效
-     * @param padding 高亮区域边缘相对于组件实际区域的边距（该属性只针对高亮区域为组件时有效）
      * @returns
      */
-    public func addHighLight(rectF: RectF, shape!: HighLightShape = HighLightShape.RECTANGLE, round!: Float64 = 0.0,
-        padding!: Float64 = 0.0): GuidePage {
+    public func addHighLight(rectF: RectF, shape!: HighLightShape = HighLightShape.RECTANGLE, round!: Float64 = 0.0): GuidePage {
         let highLightInfo: HighLight = HighLightInfoOfRectF(rectF, shape, round: round)
 
         this.highLights.append(highLightInfo)
