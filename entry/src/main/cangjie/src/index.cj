@@ -18,8 +18,6 @@ import ohos.hilog.Hilog
 @Entry
 @Component
 class EntryView {
-    @State
-    var message: String = "Hello Cangjie"
     private var builder: ?HighLightGuideBuilder = Option<HighLightGuideBuilder>.None
     private var controller: ?Controller = Option<Controller>.None
 
