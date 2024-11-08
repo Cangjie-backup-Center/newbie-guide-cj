@@ -4,6 +4,32 @@
 
 highLightGuide4cj 高亮型新手引导组件，通过高亮区域与蒙版背景的明暗度对比，使用户快速锁定重点功能，快速掌握应用基本使用方法。
 
+注意:
+
+- 组件不支持焦点穿透事件。
+
+- 组件 label 需要必传。
+
+- 每个组件的 id 要全局（整个应用内）唯一。
+
+- 每个组件设置的显示次数，应为正整数。
+
+- RectF 矩形区域设置的坐标要基于父组件的坐标，取相对坐标。
+
+- RectF 矩形区域的坐标，左上角的坐标要小于右下角的坐标。
+
+- 目前仅支持透明度动画。
+
+- padding 参数只对高亮区域为带有 id 的组件有效。
+
+- round 参数只在 shape = HighLightShape.ROUND_RECTANGLE 时有效。
+
+- alwaysShow 的优先级高于 showCounts。
+
+- everywhereCancleable 的优先级高于额外配置中的点击事件。
+
+- HighLightDrewListener 的优先级高于 HighLightShape 配置。
+
 ## 1 高亮引导页组件控制器
 
 ### 1.1 OnGuideLifeCycleListener Interface API Description
@@ -14,14 +40,14 @@ highLightGuide4cj 高亮型新手引导组件，通过高亮区域与蒙版背�
 public interface OnGuideLifeCycleListener {
 
     /**
-     * 组件蒙版即将加载到页面上，对应 onAppear 回调（在创建自定义组件的新实例后，在执行build()函数之前执行）
+     * 组件蒙版即将加载到页面上，对应 onAppear 回调（在创建自定义组件的新实例后，在执行 build() 函数之前执行）
      * 
      * 返回 - Unit
      */
     func onGuideAppear(): Unit
 
     /**
-     * 组件蒙版即将从页面上移除，对应onDisAppear回调（在自定义组件析构销毁之前执行）
+     * 组件蒙版即将从页面上移除，对应 onDisAppear 回调（在自定义组件析构销毁之前执行）
      * 
      * 返回 - Unit
      */
@@ -130,7 +156,7 @@ public class HighLightGuideBuilder {
 
     /**
      * 是否总是显示引导页，即是否无限次的显示
-     * 默认为 false，如果设置为 true，{HighLightGuideBuilder 的 setShowCounts}将失效
+     * 默认为 false，如果设置为 true，{HighLightGuideBuilder 的 setShowCounts} 将失效
      *
      * 参数 isAlways - 永久显示
      * 返回 HighLightGuideBuilder - 引导页组件的配置项
@@ -224,7 +250,7 @@ public class GuidePage {
     /**
      * 添加高亮显示组件，可设置高亮区域形状
      *
-     * 参数 componentId - 组件id(整个应用唯一)
+     * 参数 componentId - 组件 id(整个应用唯一)
      * 参数 shape - 高亮区域形状，默认 HighLightShape.RECTANGLE
      * 参数 round - 圆角矩形的圆角弧度，只在 shape 为 HighLightShape.ROUND_RECTANGLE时有效，默认 0.0
      * 参数 padding - 高亮区域边缘相对于组件实际区域的边距（该属性只针对高亮区域为组件时有效）
@@ -246,7 +272,7 @@ public class GuidePage {
     /**
      * 添加带有额外参数的高亮组件
      *
-     * 参数 componentId - 组件id（整个应用内唯一）
+     * 参数 componentId - 组件 id（整个应用内唯一）
      * 参数 shape - 高亮区域形状
      * 参数 round - 圆角矩形的圆角弧度，只在 shape 为 HighLightShape.ROUND_RECTANGLE 时有效，默认 HighLightShape.RECTANGLE
      * 参数 padding - 高亮区域边缘相对于组件实际区域的边距（该属性只针对高亮区域为组件时有效，默认 0.0
