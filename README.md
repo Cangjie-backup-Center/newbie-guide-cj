@@ -180,7 +180,7 @@ class EntryView {
 
 在下述版本验证通过：
 
-    DevEco Studio NEXT Developer Beta2(5.0.3.906) 
+    DevEco Studio NEXT Developer Beta2(5.0.3.910) 
     Cangjie Support Plugin 5.0.3.906
     Cangjie Compiler: 0.53.13 (cjnative)
 

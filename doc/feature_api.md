@@ -509,7 +509,7 @@ public interface OnClickListener {
 }
 ```
 
-### 3.5 OnHighLightDrewListener  interface API Description
+### 3.5 OnHighLightDrewListener interface API Description
 
 自定义高亮区域的显示图形
 
@@ -526,6 +526,18 @@ public interface OnHighLightDrewListener {
 }
 ```
 
+### 3.6 HighLightShape enum API Description
+
+高亮图形样式
+
+```cangjie
+public enum HighLightShape {
+    | CIRCLE // 圆形
+    | RECTANGLE // 矩形
+    | OVAL // 椭圆
+    | ROUND_RECTANGLE // 圆角矩形
+}
+```
 ## 4 高亮引导页组件
 
 ### 4.1 HighLightGuideComponent Component API Description
