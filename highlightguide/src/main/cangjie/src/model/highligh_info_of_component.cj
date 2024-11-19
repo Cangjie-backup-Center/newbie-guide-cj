@@ -17,8 +17,8 @@ public class HighLightInfoOfComponent <: HighLight {
     init(componentId: String, shape: HighLightShape, round!: Float64 = 0.0, padding!: Float64 = 0.0) {
         this.componentId = componentId
         this.shape = shape
-        this.round = round
-        this.padding = padding
+        this.round = if(round < 0.0) { 0.0 } else { round }
+        this.padding = if(padding < 0.0) { 0.0 } else { padding }
     }
 
     /**
