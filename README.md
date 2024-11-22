@@ -64,7 +64,7 @@ highLightGuide4cj 高亮型新手引导组件，通过高亮区域与蒙版背�
          "author": "",
          "license": "",
         "dependencies": {
-            "markdown": "file:../highlightguide"
+            "highlightguide": "file:../highlightguide"
         }
       }
       ```

@@ -46,7 +46,7 @@ public class HighLightGuideComponent {
     /* ----------------------------------------------------------------------------------------------------------------- */
     // 引导页组件动画的预制参数：当前仅支持透明度
     @State
-    var canvasOp: Float64 = 1.0
+    var canvasOp: Float64 = 0.0
     // 引导页绘制相关
     private var renderingSetting: RenderingContextSettings = RenderingContextSettings(antialias: true)
     private var context2d: CanvasRenderingContext2D = CanvasRenderingContext2D(this.renderingSetting)

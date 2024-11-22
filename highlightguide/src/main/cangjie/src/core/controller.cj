@@ -165,7 +165,6 @@ public class Controller <: OnGuideLifeCycleListener {
                 "The guide page position is out of range. current: ${position} , range: [ 0, ${(this.builder().guidePages.size - 1)} ]"
             )
             this.guidePageIndex = position
-            this.remove()
             return
         }
         if (this.guidePageIndex == position) {

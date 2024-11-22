@@ -2,6 +2,7 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
 package highlightguide.model
+import ohos.hilog.*
 
 public class RectF {
     public var left: Float64 = 0.0
@@ -11,10 +12,6 @@ public class RectF {
 
     public init(left: Float64, top!: Float64 = 0.0, right!: Float64 = 0.0, bottom!: Float64 = 0.0) {
         this.check(left, top, right, bottom)
-        this.left = left
-        this.top = top
-        this.right = right
-        this.bottom = bottom
     }
 
     public init(left: RectF) {
@@ -77,8 +74,17 @@ public class RectF {
      * @param bottom 右下角的Y坐标
      */
     private func check(left: Float64, top: Float64, right: Float64, bottom: Float64): Unit {
-        if (right < left || bottom < top) {
-            throw Exception("please check the rect params")
+        if (right < left || bottom < top || left < 0.0 || right < 0.0 || top < 0.0 || bottom < 0.0) {
+            this.left = 0.0
+            this.top = 0.0
+            this.right = 0.0
+            this.bottom = 0.0
+            Hilog.error(0x0000,"HighLightGuide4cj","please check the rect params")
+        } else {
+            this.left = left
+            this.top = top
+            this.right = right
+            this.bottom = bottom
         }
     }
 }

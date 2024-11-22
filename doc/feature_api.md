@@ -79,7 +79,7 @@ public class Controller <: OnGuideLifeCycleListener {
     /**
      * 设置要显示的引导页页数
      *
-     * 参数 position - 引导页的 index，index 从 0 开始
+     * 参数 position - 引导页的 index，index 从 0 开始，若 position < 0 或 position > 引导页页数，显示上一个引导页
      * 返回 - Unit
      */
     public func showPage(position: Int64): Unit
@@ -225,7 +225,7 @@ public interface OnPageChangedListener {
     /**
      * 当前显示的引导页页面的索引
      *
-     * 参数 pageIndex 页面索引
+     * 参数 pageIndex 页面索引,从 0 开始
      * 返回 Unit
      */
     func onPageChanged(pageIndex: Int64): Unit
@@ -250,7 +250,7 @@ public class GuidePage {
     /**
      * 添加高亮显示组件，可设置高亮区域形状
      *
-     * 参数 componentId - 组件 id(整个应用唯一)
+     * 参数 highLight - 组件 id(整个应用唯一)
      * 参数 shape - 高亮区域形状，默认 HighLightShape.RECTANGLE
      * 参数 round - 圆角矩形的圆角弧度，只在 shape 为 HighLightShape.ROUND_RECTANGLE时有效，默认 0.0
      * 参数 padding - 高亮区域边缘相对于组件实际区域的边距（该属性只针对高亮区域为组件时有效）
@@ -262,7 +262,7 @@ public class GuidePage {
     /**
      * 添加高亮显示区域
      * 
-     * 参数 highLight - 高亮区域
+     * 参数 rectF - 高亮区域
      * 参数 shape - 高亮区域形状，默认 HighLightShape.RECTANGLE
      * 参数 round -  圆角矩形的圆角弧度，只在 shape 为 HighLightShape.ROUND_RECTANGLE 时有效，默认 0.0 
      * 返回 GuidePage - 当前引导页实例
@@ -273,8 +273,8 @@ public class GuidePage {
      * 添加带有额外参数的高亮组件
      *
      * 参数 componentId - 组件 id（整个应用内唯一）
-     * 参数 shape - 高亮区域形状
-     * 参数 round - 圆角矩形的圆角弧度，只在 shape 为 HighLightShape.ROUND_RECTANGLE 时有效，默认 HighLightShape.RECTANGLE
+     * 参数 shape - 高亮区域形状，默认 HighLightShape.RECTANGLE
+     * 参数 round - 圆角矩形的圆角弧度，只在 shape 为 HighLightShape.ROUND_RECTANGLE 时有效
      * 参数 padding - 高亮区域边缘相对于组件实际区域的边距（该属性只针对高亮区域为组件时有效，默认 0.0
      * 参数 options - 额外参数，默认  Option<HighLightOptions>.None
      * 返回 GuidePage - 当前引导页实例
@@ -371,17 +371,10 @@ public class GuidePage {
     /**
      * 设置当前引导页的引导层
      *
-     * 参数 indicator - 引导层插槽，对应 @Builder 注解修饰的布局
+     * 参数 indicator - 引导层插槽，对应 @Builder 注解修饰的布局,必传
      * 返回 GuidePage - 当前引导页实例
      */
-    public func setHighLightIndicator(indicator: ?(CustomView) -> ViewBuilder): GuidePage 
-
-    /**
-     * 获取当前引导页的引导层
-     * 
-     * 返回 - 引导层布局
-     */
-    public func getHighLightIndicator(): ?(CustomView) -> ViewBuilder
+    public func setHighLightIndicator(indicator: ?(CustomView) -> ViewBuilder): GuidePage
 }
 
 ```
@@ -396,22 +389,15 @@ public class RectF {
     /**
      * 高亮显示区域设置
      * 矩形区域设置的坐标要基于父组件的坐标，取相对坐标。
-     * 左上角的坐标要小于右下角的坐标。
+     * left <= right，top <= bottom 
      *
-     * 参数 left - 左侧相对父组件的坐标
-     * 参数 top - 上边相对父组件的坐标，默认 0.0
-     * 参数 right - 右侧相对父组件的坐标，默认 0.0
-     * 参数 bottom - 底部相对父组件的坐标，默认 0.0
+     * 参数 left - 左侧相对父组件的坐标，若值小于 0.0 ，默认 0.0
+     * 参数 top - 上边相对父组件的坐标，默认 0.0，若值小于 0.0 ，默认 0.0
+     * 参数 right - 右侧相对父组件的坐标，默认 0.0，若值小于 0.0 ，默认 0.0
+     * 参数 bottom - 底部相对父组件的坐标，默认 0.0，若值小于 0.0 ，默认 0.0
      */
     public init(left: Float64, top!: Float64, right!: Float64, bottom!: Float64)
-
-    /**
-     * 高亮显示区域设置
-     * 
-     * 参数 left - RectF 实例
-     */
-    public init(left: RectF)
-
+    
     /**
      * 获取矩形中心点 X 轴坐标
      *
@@ -462,10 +448,7 @@ public class HighLightOptionsBuilder {
      * 参数 listener - 点击事件回调
      * 返回 - 额外配置构建类
      */
-    public func setOnClickListener(listener: ?OnClickListener): HighLightOptionsBuilde {
-        this.options.onClickListener = listener
-        return this
-    }
+    public func setOnClickListener(listener: ?OnClickListener): HighLightOptionsBuilde
 
     /**
      * 为高亮区域添加重绘监听
@@ -478,7 +461,7 @@ public class HighLightOptionsBuilder {
     /**
      * 是否每次显示引导页都重新获取组件坐标
      *
-     * 参数 isFetchLocation - 是否每次显示引导页都重新获取组件坐标
+     * 参数 isFetchLocation - 是否每次显示引导页都重新获取组件坐标，默认 false
      * 返回 - 额外配置构建类
      */
     public func isFetchLocationEveryTime(isFetchLocation: Bool): HighLightOptionsBuilder
