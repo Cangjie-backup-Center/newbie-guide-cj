@@ -1,5 +1,5 @@
 <div align="center">
-<h1>highLightGuide4cj</h1>
+<h1>newbie-guide-cj</h1>
 </div>
 
 <p align="center">
@@ -12,7 +12,7 @@
 
 ## 介绍 
 
-highLightGuide4cj 高亮型新手引导组件，通过高亮区域与蒙版背景的明暗度对比，使用户快速锁定重点功能，快速掌握应用基本使用方法。
+newbie-guide-cj 高亮型新手引导组件，通过高亮区域与蒙版背景的明暗度对比，使用户快速锁定重点功能，快速掌握应用基本使用方法。
 
 <p align="left">
 <img src="./doc/assets/highlightguide.gif"  width="30%">
@@ -43,7 +43,7 @@ highLightGuide4cj 高亮型新手引导组件，通过高亮区域与蒙版背�
 │          │      ├─highlight_guide_component.cj # 高亮引导页对外暴漏组件
 │          └─resources
 ├─hvigor     # 构建工具目录
-├─README.md  # highLightGuide4cj 介绍及使用说明
+├─README.md  # newbie-guide-cj 介绍及使用说明
 ```
 ## 接口说明
 
@@ -77,19 +77,19 @@ highLightGuide4cj 高亮型新手引导组件，通过高亮区域与蒙版背�
        ```cangjie
        import highlightguide.*
        ```
-2. 把 highLightGuide4cj 作为三方库依赖引入
-    1. 目标工程把 highLightGuide4cj 依赖库作为 git submodule 引入
+2. 把 newbie-guide-cj 作为三方库依赖引入
+    1. 目标工程把 newbie-guide-cj 依赖库作为 git submodule 引入
 
     ```
     > cd $工程根目录
     > mkdir third-party
     > cd third-party
-    > git submodule add "https://gitcode.com/Cangjie-TPC/highLightGuide4cj.git"
+    > git submodule add "https://gitcode.com/Cangjie-TPC/newbie-guide-cj.git"
     ```
     2. 修改自身应用 entry/src/main/cangjie 下的 cjpm.toml 文件，添加依赖
     ```toml
     [dependencies]
-        highlightguide = {path = "../../../../third-party/highLightGuide4cj/highlightguide/src/main/cangjie", version = "1.0.0"}
+        highlightguide = {path = "../../../../third-party/newbie-guide-cj/highlightguide/src/main/cangjie", version = "1.0.0"}
      ```
     3. 在项目中使用 highlightguide 组件
        ```cangjie
