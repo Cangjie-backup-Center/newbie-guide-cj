@@ -1,2 +1,12 @@
 {
+  "src": [
+    "pages/index",
+    "pages/page",
+    "pages/pages/fifth_listener",
+    "pages/pages/fourth_ahchor",
+    "pages/pages/input_guide_params",
+    "pages/pages/second",
+    "pages/pages/sixth_multi_guide_page",
+    "pages/pages/third_dialog"
+  ]
 }
