@@ -601,6 +601,12 @@ class EntryView {
                     }).id("Simple")
                 }.margin(top: 10)
             }.alignItems(HorizontalAlign.Start).width(100.percent).height(40.percent)
+
+            Column(10) {
+                Button("指定RectF高亮").onClick({
+                    => Router.push(url: "Second")
+                })
+            }.position(x: 0.percent, y: 40.percent)
         }.alignItems(HorizontalAlign.Start).width(100.percent).height(100.percent)
     }
 
