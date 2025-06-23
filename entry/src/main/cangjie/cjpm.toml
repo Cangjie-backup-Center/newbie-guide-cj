@@ -21,7 +21,7 @@
     path = "../../../../highlightguide/src/main/cangjie"
 
 [package]
-  cjc-version = "0.53.18"
+  cjc-version = "0.53.20"
   compile-option = ""
   description = "CangjieUI Application"
   link-option = ""
