@@ -3,15 +3,7 @@
  */
 package ohos_app_cangjie_entry
 
-import ohos.base.*
-import ohos.component.*
-import ohos.state_manage.*
 import ohos.state_macro_manage.*
-import ohos.router.*
-import highlightguide.*
-import highlightguide.model.*
-import highlightguide.core.*
-import ohos.prompt_action.*
 
 @Entry
 @Component
@@ -23,7 +15,9 @@ class FifthListener {
         let visibleChangeListener: OnGuideChangedListener = MyOnGuideChangedListener()
         this.builder = HighLightGuideBuilder().setLabel("guide5").alwaysShow(true) // 总是显示，调试时可以打开
             .addGuidePage(
-            GuidePage.newInstance().addHighLight("Listener")).setOnGuideChangedListener(visibleChangeListener)
+            GuidePage.newInstance().addHighLight("Listener").setHighLightIndicator(this.FirstIndicator)
+            ).setOnGuideChangedListener(visibleChangeListener)
+
     }
 
     func build() {
@@ -43,11 +37,19 @@ class FifthListener {
     }
     @Builder
     private func currentHLIndicator() {}
+
+    @Builder
+    private func FirstIndicator() {
+        Column() {
+            Image(@r(app.media.icon)).id("listenerback").width(300.px).height(300.px).position(x: 35.percent, y: 30.percent)
+        }.width(100.percent).height(100.percent).justifyContent(FlexAlign.Center).alignItems(HorizontalAlign.Center)
+    }
+
     @Builder
     private func HighLightComponent() {
         Column() {
             Row() {
-                Button("首页").onClick({
+                Button("首页").id("listenershouye").onClick({
                     evt => Router.back()
                 })
                 Button("对话框形式").enabled(false)

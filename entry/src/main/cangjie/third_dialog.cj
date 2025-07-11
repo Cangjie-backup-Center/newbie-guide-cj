@@ -3,14 +3,7 @@
  */
 package ohos_app_cangjie_entry
 
-import ohos.base.*
-import ohos.component.*
-import ohos.state_manage.*
 import ohos.state_macro_manage.*
-import ohos.router.*
-import highlightguide.*
-import highlightguide.model.*
-import highlightguide.core.*
 
 @Entry
 @Component
@@ -47,7 +40,7 @@ class ThirdDialog {
     private func HighLightComponent() {
         Column() {
             Row() {
-                Button("首页").onClick({
+                Button("首页").id("shouye").onClick({
                     evt => Router.back()
                 })
                 Button("对话框形式").onClick(
@@ -73,7 +66,7 @@ class ThirdDialog {
         Column() {
             Text("this like dialog").height(70.percent)
             Divider().height(2.px).backgroundColor(Color.GRAY)
-            Button("OK").width(75.percent).onClick(
+            Button("OK").id("duihuakuangok").width(75.percent).onClick(
                 {
                 evt => if (let Some(controller) <- this.controller) {
                     controller.remove()

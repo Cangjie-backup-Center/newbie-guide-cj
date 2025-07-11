@@ -45,7 +45,7 @@ public class HighLightInfoOfRectF <: HighLight {
      * @param parentId 父布局id
      * @returns 返回圆的半径
      */
-    public func getRadius(parentId: String): Float64 {
+    public func getRadius(_: String): Float64 {
         if (this.rectF.isNone()) {
             return 0.0
         }
@@ -58,14 +58,14 @@ public class HighLightInfoOfRectF <: HighLight {
      * @param componentId 高亮区域为组件时，必传，组件id需要整个应用内唯一
      * @returns 返回高亮区域的坐标，单位为vp
      */
-    public func getRectF(parentId: String, componentId: String): ?RectF {
+    public func getRectF(_: String, _: String): ?RectF {
         return this.rectF
     }
 
     /**
      * 获取高亮区域的图形类型
      */
-    public func getShape() {
+    public func getShape(): HighLightShape {
         return this.shape
     }
 

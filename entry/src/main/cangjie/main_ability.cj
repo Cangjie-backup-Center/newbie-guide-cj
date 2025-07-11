@@ -1,17 +1,17 @@
-/*
- * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
- */
-
 package ohos_app_cangjie_entry
 
 internal import ohos.base.AppLog
-internal import ohos.ability.AbilityStage
+internal import ohos.ability.Want
+internal import ohos.ability.UIAbility
+internal import ohos.ability.LaunchParam
 internal import ohos.ability.LaunchReason
-internal import cj_res_entry.app
-import ohos.ability.*
+internal import ohos.window.WindowStage
+internal import ohos.ability.*
+internal import ohos.state_manage.AppStorage
 
 public var globalAbilityContext: Option<AbilityContext> = Option<AbilityContext>.None
-class MainAbility <: Ability {
+
+class MainAbility <: UIAbility {
     public init() {
         super()
         registerSelf()
@@ -20,6 +20,7 @@ class MainAbility <: Ability {
     public override func onCreate(want: Want, launchParam: LaunchParam): Unit {
         AppLog.info("MainAbility OnCreated.${want.abilityName}")
         globalAbilityContext = Option<AbilityContext>.Some(this.context)
+        AppStorage.setOrCreate<AbilityContext>("globalAbilityContext", globalAbilityContext.getOrThrow())
         match (launchParam.launchReason) {
             case LaunchReason.START_ABILITY => AppLog.info("START_ABILITY")
             case _ => ()
@@ -31,3 +32,4 @@ class MainAbility <: Ability {
         windowStage.loadContent("EntryView")
     }
 }
+

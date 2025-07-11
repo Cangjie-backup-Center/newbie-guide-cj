@@ -6,7 +6,8 @@ package highlightguide.model
 import ohos.component.*
 import ohos.base.*
 import std.convert.*
-import encoding.json.*
+import stdx.encoding.json.*
+import ohos.hilog.Hilog
 
 public class ComponentRectFUtil {
     /**
@@ -48,7 +49,7 @@ public class ComponentRectFUtil {
         childRight = px2vp((componentRect().right - highLightContainerRect().left).px)().value
         childTop = px2vp((componentRect().top - highLightContainerRect().top).px)().value
         childBottom = px2vp((componentRect().bottom - highLightContainerRect().top).px)().value
-        return RectF(childLeft, top: childTop, right: childRight, bottom: childBottom)
+        return RectF(left: childLeft, top: childTop, right: childRight, bottom: childBottom)
     }
 
     /**
@@ -73,7 +74,7 @@ public class ComponentRectFUtil {
             let originRight: Float64 = Float64.parse(temp[1..])
             temp = strArr[3]
             let originBottom: Float64 = Float64.parse(temp[0..temp.size - 2])
-            let globalRectF = RectF(originLeft, top: originTop, right: originRight, bottom: originBottom)
+            let globalRectF = RectF(left: originLeft, top: originTop, right: originRight, bottom: originBottom)
             return globalRectF
         } else {
             return None

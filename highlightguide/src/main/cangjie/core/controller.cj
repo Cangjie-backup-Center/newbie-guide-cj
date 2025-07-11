@@ -228,10 +228,10 @@ public class Controller <: OnGuideLifeCycleListener {
      * @param 组件标签
      */
     public func resetLabel(label!: String = ""): Unit {
+        if (label.isEmpty()) {}
         if (let Some(builder) <- this.builder) {
             return this.savePreferencesData(builder.label, 0)
         }
-        this.savePreferencesData(label, 0)
     }
 
     /**
@@ -251,11 +251,7 @@ public class Controller <: OnGuideLifeCycleListener {
      * @param context 上下文
      */
     private func createPreferences(context: AbilityContext): Unit {
-        try {
-            this.preferences = Preferences.getPreferences(getStageContext(context), "HighLightGuide")
-        } catch (err: Exception) {
-            Hilog.info(0x0000, "HighLightGuide", "Failed to get preferences. message:${err.toString()}")
-        }
+        this.preferences = Preferences.getPreferences(getStageContext(context), "HighLightGuide")
     }
 
     /**
@@ -264,16 +260,9 @@ public class Controller <: OnGuideLifeCycleListener {
      * @param count 已显示的组件次数
      */
     private func savePreferencesData(label: String, count: Int64): Unit {
-        if (this.preferences.isNone()) {
-            return
-        }
-        try {
-            if (let Some(preferences) <- this.preferences) {
-                preferences.put(label, ValueType.integer(count))
-                preferences.flush()
-            }
-        } catch (err: Exception) {
-            Hilog.info(0x0000, "HighLightGuide", "Failed to flush. catch error message:${err.toString()} ")
+        if (let Some(preferences) <- this.preferences) {
+            preferences.put(label, ValueType.integer(count))
+            preferences.flush()
         }
     }
 }

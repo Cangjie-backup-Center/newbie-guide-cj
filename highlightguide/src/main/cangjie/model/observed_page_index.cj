@@ -23,7 +23,7 @@ public class ObservedPageIndex {
      * 获取引导页的索引
      * @returns 引导页索引
      */
-    public func getCurrentPageIndex() {
+    public func getCurrentPageIndex(): Int64 {
         return this.globalCurrentPageIndex
     }
 }

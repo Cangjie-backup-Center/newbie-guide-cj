@@ -1,10 +1,12 @@
 {
-  "name": "highlightguide",
-  "version": "1.0.0",
-  "description": "Please describe the basic information.",
+  "name": "@cangjie-tpc/highlightguide",
+  "version": "1.0.2",
+  "description": "高亮型新手引导组件",
   "main": "",
-  "author": "",
+  "author": "cangjie-tpc",
+  "types": "./Index.d.ets",
   "license": "Apache-2.0",
+  "repository": "https://gitcode.com/Cangjie-TPC/newbie-guide-cj.git",
   "dependencies": {
   }
 }

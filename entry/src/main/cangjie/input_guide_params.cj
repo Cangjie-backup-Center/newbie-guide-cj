@@ -3,18 +3,7 @@
  */
 package ohos_app_cangjie_entry
 
-import ohos.base.*
-import ohos.component.*
-import ohos.state_manage.*
 import ohos.state_macro_manage.*
-import ohos.router.*
-import highlightguide.*
-import highlightguide.model.*
-import highlightguide.core.*
-import ohos.hilog.*
-import ohos.prompt_action.*
-import ohos.animator.*
-import std.convert.*
 
 class MyOnGuideChangedListener1 <: OnGuideChangedListener {
     public func onShowed(controller: Controller) {
@@ -93,7 +82,7 @@ class InputGuideParams {
     protected override func aboutToAppear() {
         this.builder = HighLightGuideBuilder().setLabel("guide7").alwaysShow(true) // 总是显示，调试时可以打开
             .addGuidePage(
-            GuidePage.newInstance().addHighLight(RectF(0.0, top: 300.0, right: 200.0, bottom: 360.0)))
+            GuidePage.newInstance().addHighLight(RectF(left: 0.0, top: 300.0, right: 200.0, bottom: 360.0)))
         originBuilder = this.builder
     }
     func build() {
@@ -564,7 +553,7 @@ class GuidePageConfiguration {
                     return
                 }
                 this.guidePage.getOrThrow().addHighLight(
-                    RectF(this.left, top: this.top, right: this.right, bottom: this.bottom))
+                    RectF(left: this.left, top: this.top, right: this.right, bottom: this.bottom))
 
             case "Type6" =>
                 let rectFValidityType6 = this.checkRectFValidity(this.left, this.top, this.right, this.bottom)
@@ -575,7 +564,7 @@ class GuidePageConfiguration {
                     return
                 }
                 this.guidePage.getOrThrow().addHighLight(
-                    RectF(this.left, top: this.top, right: this.right, bottom: this.bottom), shape: this.shapeType)
+                    RectF(left: this.left, top: this.top, right: this.right, bottom: this.bottom), shape: this.shapeType)
 
             case "Type7" =>
                 let rectFValidityType7 = this.checkRectFValidity(this.left, this.top, this.right, this.bottom)
@@ -586,7 +575,7 @@ class GuidePageConfiguration {
                     return
                 }
                 this.guidePage.getOrThrow().addHighLight(
-                    RectF(this.left, top: this.top, right: this.right, bottom: this.bottom), shape: this.shapeType,
+                    RectF(left: this.left, top: this.top, right: this.right, bottom: this.bottom), shape: this.shapeType,
                     round: this.round)
 
             case "Type8" => this.guidePage.getOrThrow().addHighLightWithOptions(
@@ -637,7 +626,7 @@ class GuidePageConfiguration {
                     return
                 }
                 this.guidePage.getOrThrow().addHighLightWithOptions(
-                    RectF(this.left, top: this.top, right: this.right, bottom: this.bottom),
+                    RectF(left: this.left, top: this.top, right: this.right, bottom: this.bottom),
                     options: HighLightOptionsBuilder().setOnClickListener(
                         if (this.isSetClickListener) {
                         this.clickListener
@@ -659,7 +648,7 @@ class GuidePageConfiguration {
                     return
                 }
                 this.guidePage.getOrThrow().addHighLightWithOptions(
-                    RectF(this.left, top: this.top, right: this.right, bottom: this.bottom),
+                    RectF(left: this.left, top: this.top, right: this.right, bottom: this.bottom),
                     shape: this.shapeType,
                     options: HighLightOptionsBuilder().setOnClickListener(
                         if (this.isSetClickListener) {
@@ -682,7 +671,7 @@ class GuidePageConfiguration {
                     return
                 }
                 this.guidePage.getOrThrow().addHighLightWithOptions(
-                    RectF(this.left, top: this.top, right: this.right, bottom: this.bottom),
+                    RectF(left: this.left, top: this.top, right: this.right, bottom: this.bottom),
                     shape: this.shapeType,
                     round: this.round,
                     options: HighLightOptionsBuilder().setOnClickListener(

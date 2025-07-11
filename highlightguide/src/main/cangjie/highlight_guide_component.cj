@@ -95,9 +95,6 @@ public class HighLightGuideComponent {
     var pageIndexConfig: ObservedPageIndex = ObservedPageIndex(globalCurrentPageIndex: -1)
 
     func pageIndexChange(): Unit {
-        if (this.controller.isNone() || this.builder.isNone()) {
-            return
-        }
         if (this.enterAnimationResult.isSome() || this.exitAnimationResult.isSome()) {
             Hilog.info(0x0000, "HighLightGuide", "change component page index, animation is running, return.")
             return
@@ -193,9 +190,6 @@ public class HighLightGuideComponent {
      * @param newPageIndex 即将显示的引导的index
      */
     private func pageWithoutAnimation(newPageIndex: Int64): Unit {
-        if (this.builder.isNone()) {
-            return
-        }
         if (newPageIndex != -1 && newPageIndex < this.builder().guidePages.size) {
             let nextPage = this.builder().guidePages[newPageIndex]
             let nextPageAnimation: ?AnimatorOptions = nextPage.getEnterAnimation()
@@ -475,7 +469,6 @@ public class HighLightGuideComponent {
             return
         }
         let highLightInfoArray = guidePage().getHighLights()
-        Hilog.info(0x0000, "HighLightGuide", "highLightInfoArray---${highLightInfoArray.size}")
         for (i in 0..highLightInfoArray.size) {
             let highLightInfo: ?HighLight = highLightInfoArray.get(i)
             if (highLightInfo.isNone()) {
@@ -542,14 +535,12 @@ public class HighLightGuideComponent {
                 "canvas draw mask return, guide info is null or canvas not ready.")
             return
         }
-        //UI 未支持 todo
-        context2d.clearRect(0, 0, 400, 1024 /*context2d.width, context2d.height*/)
+        context2d.clearRect(0.0, 0.0, context2d.width(), context2d.height())
         let maskColor: UInt32 = pageInfo().getBackgroundColor()
 
         // 绘制全屏蒙版
         context2d.fillStyle(maskColor)
-        // todo
-        context2d.fillRect(0, 0, 400, 1024 /*context2d.width, context2d.height*/ )
+        context2d.fillRect(0.0, 0.0, context2d.width(), context2d.height() )
         context2d.globalCompositeOperation(DestinationOut)
         context2d.fillStyle(0xff0000)
         // 高亮区域的绘制高亮图形事件
@@ -583,7 +574,7 @@ public class HighLightGuideComponent {
                 context2d.beginPath()
                 context2d.moveTo(highLightRect.getCenterX(), highLightRect.getCenterY())
                 context2d.ellipse(highLightRect.getCenterX(), highLightRect.getCenterY(), highLightRect.getWidth() / 2.0,
-                    highLightRect.getHeight() / 2.0, 0.0, Float64.PI * 0.0, Float64.PI * 2.0, anticlockwise: false)
+                    highLightRect.getHeight() / 2.0, 0.0, Float64.getPI() * 0.0, Float64.getPI() * 2.0, anticlockwise: false)
                 context2d.closePath()
                 context2d.fill()
 
@@ -600,16 +591,16 @@ public class HighLightGuideComponent {
                 context2d.beginPath()
                 context2d.moveTo(highLightRect.left + round, highLightRect.top)
                 context2d.lineTo(highLightRect.right - round, highLightRect.top)
-                context2d.arc(highLightRect.right - round, highLightRect.top + round, round, 3.0 / 2.0 * Float64.PI, 0.0
+                context2d.arc(highLightRect.right - round, highLightRect.top + round, round, 3.0 / 2.0 * Float64.getPI(), 0.0
                 )
                 context2d.lineTo(highLightRect.right, highLightRect.bottom - round)
-                context2d.arc(highLightRect.right - round, highLightRect.bottom - round, round, 0.0, Float64.PI / 2.0)
+                context2d.arc(highLightRect.right - round, highLightRect.bottom - round, round, 0.0, Float64.getPI() / 2.0)
                 context2d.lineTo(highLightRect.left + round, highLightRect.bottom)
-                context2d.arc(highLightRect.left + round, highLightRect.bottom - round, round, Float64.PI / 2.0,
-                    Float64.PI)
+                context2d.arc(highLightRect.left + round, highLightRect.bottom - round, round, Float64.getPI() / 2.0,
+                    Float64.getPI())
                 context2d.lineTo(highLightRect.left, highLightRect.top + round)
-                context2d.arc(highLightRect.left + round, highLightRect.top + round, round, Float64.PI,
-                    3.0 / 2.0 * Float64.PI)
+                context2d.arc(highLightRect.left + round, highLightRect.top + round, round, Float64.getPI(),
+                    3.0 / 2.0 * Float64.getPI())
                 context2d.closePath()
                 context2d.fill()
 

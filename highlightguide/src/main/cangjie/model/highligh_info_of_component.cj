@@ -50,10 +50,6 @@ public class HighLightInfoOfComponent <: HighLight {
      * @returns 返回圆的半径
      */
     public func getRadius(parentId: String): Float64 {
-        if (parentId == "" || this.componentId == "") {
-            return 0.0
-        }
-
         let rect = ComponentRectFUtil.getComponentRectF(parentId, this.componentId)
         if (rect.isNone()) {
             return 0.0
@@ -68,9 +64,6 @@ public class HighLightInfoOfComponent <: HighLight {
      * @returns 返回高亮区域的坐标，单位为vp
      */
     public func getRectF(parentId: String, componentId: String): ?RectF {
-        if (parentId == "" || componentId == "") {
-            return None
-        }
         if (this.rectF.isNone()) {
             this.rectF = this.fetchLocation(parentId, componentId)
         } else if (this.options.isSome() && this.options().fetchLocationEveryTime) {
@@ -95,13 +88,13 @@ public class HighLightInfoOfComponent <: HighLight {
         let top = originLocation().top - this.padding
         let right = originLocation().right + this.padding
         let bottom = originLocation().bottom + this.padding
-        return RectF(left, top: top, right: right, bottom: bottom)
+        return RectF(left: left, top: top, right: right, bottom: bottom)
     }
 
     /**
      * 获取高亮区域的图形类型
      */
-    public func getShape() {
+    public func getShape(): HighLightShape {
         return this.shape
     }
 

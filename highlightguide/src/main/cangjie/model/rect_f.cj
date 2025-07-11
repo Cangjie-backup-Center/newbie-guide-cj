@@ -10,7 +10,7 @@ public class RectF {
     public var right: Float64 = 0.0
     public var bottom: Float64 = 0.0
 
-    public init(left: Float64, top!: Float64 = 0.0, right!: Float64 = 0.0, bottom!: Float64 = 0.0) {
+    public init(left!: Float64 = 0.0, top!: Float64 = 0.0, right!: Float64 = 0.0, bottom!: Float64 = 0.0) {
         this.check(left, top, right, bottom)
     }
 

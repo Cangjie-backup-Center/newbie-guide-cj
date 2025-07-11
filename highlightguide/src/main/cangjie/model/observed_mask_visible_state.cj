@@ -24,7 +24,7 @@ public class ObservedMaskVisibleState {
      * 获取引导页蒙版显示状态
      * @returns 蒙版是否正在显示
      */
-    public func isShowGuideMask() {
+    public func isShowGuideMask(): Bool {
         return this.globalShowGuideMask
     }
 }

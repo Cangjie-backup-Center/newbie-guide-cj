@@ -7,3 +7,6 @@
 /libs
 cjpm.lock
 .cache
+**/IDL_Dependencies_List~
+**/build-script-cache
+/0-*.gcno

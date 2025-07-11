@@ -3,15 +3,7 @@
  */
 package ohos_app_cangjie_entry
 
-import ohos.base.*
-import ohos.component.*
-import ohos.state_manage.*
 import ohos.state_macro_manage.*
-import ohos.router.*
-import highlightguide.*
-import highlightguide.model.*
-import highlightguide.core.*
-import std.math.*
 
 @Entry
 @Component
@@ -54,7 +46,7 @@ class FourthAnchor {
     private func HighLightComponent() {
         Column() {
             Row() {
-                Button("首页").onClick({
+                Button("首页").id("anchorshouye").onClick({
                     evt => Router.back()
                 })
                 Button("对话框形式").enabled(false)
@@ -73,7 +65,7 @@ class FourthAnchor {
         Column() {
             Text("组件内传入的highLightContainer布局的大小限制引导页布局的大小").height(
                 100.percent).textAlign(TextAlign.Center).width(80.percent).fontColor(Color.WHITE)
-        }.width(90.percent).height(20.percent).align(Alignment.TopStart).position(x: 10.percent, y: 300.px)
+        }.id("anchorback").width(90.percent).height(20.percent).align(Alignment.TopStart).position(x: 10.percent, y: 300.px)
     }
 
     @Builder
