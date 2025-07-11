@@ -583,7 +583,7 @@ public class HighLightGuideComponent {
                 context2d.beginPath()
                 context2d.moveTo(highLightRect.getCenterX(), highLightRect.getCenterY())
                 context2d.ellipse(highLightRect.getCenterX(), highLightRect.getCenterY(), highLightRect.getWidth() / 2.0,
-                    highLightRect.getHeight() / 2.0, 0.0, Float64.PI * 0.0, Float64.PI * 2.0, anticlockwise: false)
+                    highLightRect.getHeight() / 2.0, 0.0, Float64.getPI() * 0.0, Float64.getPI() * 2.0, anticlockwise: false)
                 context2d.closePath()
                 context2d.fill()
 
@@ -600,16 +600,16 @@ public class HighLightGuideComponent {
                 context2d.beginPath()
                 context2d.moveTo(highLightRect.left + round, highLightRect.top)
                 context2d.lineTo(highLightRect.right - round, highLightRect.top)
-                context2d.arc(highLightRect.right - round, highLightRect.top + round, round, 3.0 / 2.0 * Float64.PI, 0.0
+                context2d.arc(highLightRect.right - round, highLightRect.top + round, round, 3.0 / 2.0 * Float64.getPI(), 0.0
                 )
                 context2d.lineTo(highLightRect.right, highLightRect.bottom - round)
-                context2d.arc(highLightRect.right - round, highLightRect.bottom - round, round, 0.0, Float64.PI / 2.0)
+                context2d.arc(highLightRect.right - round, highLightRect.bottom - round, round, 0.0, Float64.getPI() / 2.0)
                 context2d.lineTo(highLightRect.left + round, highLightRect.bottom)
-                context2d.arc(highLightRect.left + round, highLightRect.bottom - round, round, Float64.PI / 2.0,
-                    Float64.PI)
+                context2d.arc(highLightRect.left + round, highLightRect.bottom - round, round, Float64.getPI() / 2.0,
+                    Float64.getPI())
                 context2d.lineTo(highLightRect.left, highLightRect.top + round)
-                context2d.arc(highLightRect.left + round, highLightRect.top + round, round, Float64.PI,
-                    3.0 / 2.0 * Float64.PI)
+                context2d.arc(highLightRect.left + round, highLightRect.top + round, round, Float64.getPI(),
+                    3.0 / 2.0 * Float64.getPI())
                 context2d.closePath()
                 context2d.fill()
 

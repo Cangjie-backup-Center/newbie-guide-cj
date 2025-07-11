@@ -24,3 +24,5 @@ oh-package-lock.json5
 chart/src/main/cangjie/cjpm.lock
 chart/BuildProfile.ets
 code-linter.json5
+**/IDL_Dependencies_List~
+**/build-script-cache

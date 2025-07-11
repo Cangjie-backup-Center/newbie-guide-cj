@@ -43,6 +43,7 @@ public interface OnGuideLifeCycleListener {
      * 组件蒙版即将加载到页面上，对应 onAppear 回调（在创建自定义组件的新实例后，在执行 build() 函数之前执行）
      * 
      * 返回 - Unit
+     * 起始版本： 13
      */
     func onGuideAppear(): Unit
 
@@ -50,6 +51,7 @@ public interface OnGuideLifeCycleListener {
      * 组件蒙版即将从页面上移除，对应 onDisAppear 回调（在自定义组件析构销毁之前执行）
      * 
      * 返回 - Unit
+     * 起始版本： 13
      */
     func onGuideDisAppear(): Unit
 
@@ -58,6 +60,7 @@ public interface OnGuideLifeCycleListener {
      *
      * 参数 isAnimationRunning 是否有动画正在运行
      * 返回 - Unit
+     * 起始版本： 13
      */
     func onAnimationRunning(isAnimationRunning: Bool): Unit
 }
@@ -73,6 +76,7 @@ public class Controller <: OnGuideLifeCycleListener {
      * 开始显示引导页
      *
      * 返回 - Unit
+     * 起始版本： 13
      */
     public func show(): Unit 
 
@@ -81,6 +85,7 @@ public class Controller <: OnGuideLifeCycleListener {
      *
      * 参数 position - 引导页的 index，index 从 0 开始，若 position < 0 或 position > 引导页页数，显示上一个引导页
      * 返回 - Unit
+     * 起始版本： 13
      */
     public func showPage(position: Int64): Unit
 
@@ -88,6 +93,7 @@ public class Controller <: OnGuideLifeCycleListener {
      * 显示上一个引导页
      *
      * 返回 - Unit
+     * 起始版本： 13
      */
     public func showPreviewPage(): Unit
 
@@ -95,6 +101,7 @@ public class Controller <: OnGuideLifeCycleListener {
      * 移除引导页蒙版显示
      *
      * 返回 - Unit
+     * 起始版本： 13
      */
     public func remove(): Unit
 
@@ -102,6 +109,7 @@ public class Controller <: OnGuideLifeCycleListener {
      * 判断当前引导页是否正在显示
      *
      * 返回 - 引导页蒙版层是否正在显示
+     * 起始版本： 13
      */
     public func isShowing(): Bool
 
@@ -109,6 +117,7 @@ public class Controller <: OnGuideLifeCycleListener {
      * 当前组件是否有动画运行，如果有，则不支持控制引导页
      * 
      * 返回 - 当前组件是否有动画在运行
+     * 起始版本： 13
      */
     public func isAnimationRunning(): Bool
 
@@ -117,6 +126,7 @@ public class Controller <: OnGuideLifeCycleListener {
      *
      * 参数 label - 组件标签，可选参数，默认 ""
      * 返回 - Unit
+     * 起始版本： 13
      */
     public func resetLabel(label!: String): Unit
 }
@@ -136,6 +146,7 @@ public class HighLightGuideBuilder {
      *
      * 参数 label - 引导页标签名称
      * 返回 HighLightGuideBuilder - 引导页组件的配置项
+     * 起始版本： 13
      */
     public func setLabel(label: String): HighLightGuideBuilder
 
@@ -143,6 +154,7 @@ public class HighLightGuideBuilder {
      * 获取引导页名称
      *
      * 返回 String - 引导页名称
+     * 起始版本： 13
      */
     public func getLabel(): String
 
@@ -151,6 +163,7 @@ public class HighLightGuideBuilder {
      *
      * 参数 count - 显示次数
      * 返回 HighLightGuideBuilder - 引导页组件的配置项
+     * 起始版本： 13
      */
     public func setShowCounts(count: Int64): HighLightGuideBuilder
 
@@ -160,6 +173,7 @@ public class HighLightGuideBuilder {
      *
      * 参数 isAlways - 永久显示
      * 返回 HighLightGuideBuilder - 引导页组件的配置项
+     * 起始版本： 13
      */
     public func alwaysShow(isAlways: Bool): HighLightGuideBuilder
 
@@ -168,6 +182,7 @@ public class HighLightGuideBuilder {
      *
      * 参数 page -  引导页对象
      * 返回 HighLightGuideBuilder - 引导页组件的配置项
+     * 起始版本： 13
      */
     public func addGuidePage(page: GuidePage): HighLightGuideBuilder
 
@@ -176,6 +191,7 @@ public class HighLightGuideBuilder {
      *
      * 参数 listener - 状态监听器
      * 返回 HighLightGuideBuilder - 引导页组件的配置项
+     * 起始版本： 13
      */
     public func setOnGuideChangedListener(listener: ?OnGuideChangedListener): HighLightGuideBuilder
 
@@ -184,6 +200,7 @@ public class HighLightGuideBuilder {
      *
      * 参数 listener - 页面切换监听器
      * 返回 HighLightGuideBuilder - 引导页组件的配置项
+     * 起始版本： 13
      */
     public func setOnPageChangedListener(listener: ?OnPageChangedListener): HighLightGuideBuilder
 }
@@ -202,6 +219,7 @@ public interface OnGuideChangedListener {
      *
      * 参数 controller - 引导页组件控制器
      * 返回 Unit 
+     * 起始版本： 13
      */
     func onShowed(controller: Controller): Unit
 
@@ -210,6 +228,7 @@ public interface OnGuideChangedListener {
      *
      * 参数 controller - 引导页组件控制器
      * 返回 Unit 
+     * 起始版本： 13
      */
     func onRemoved(controller: Controller): Unit
 }
@@ -227,6 +246,7 @@ public interface OnPageChangedListener {
      *
      * 参数 pageIndex 页面索引,从 0 开始
      * 返回 Unit
+     * 起始版本： 13
      */
     func onPageChanged(pageIndex: Int64): Unit
 }
@@ -244,6 +264,7 @@ public class GuidePage {
      * 创建引导页实例
      *
      * 返回 GuidePage - 引导页实例
+     * 起始版本： 13
      */
     public static func newInstance(): GuidePage
 
@@ -255,6 +276,7 @@ public class GuidePage {
      * 参数 round - 圆角矩形的圆角弧度，只在 shape 为 HighLightShape.ROUND_RECTANGLE时有效，默认 0.0
      * 参数 padding - 高亮区域边缘相对于组件实际区域的边距（该属性只针对高亮区域为组件时有效）
      * 返回 GuidePage - 当前引导页实例
+     * 起始版本： 13
      */
     public func addHighLight(highLight: String, shape!: HighLightShape = HighLightShape.RECTANGLE,
         round!: Float64, padding!: Float64): GuidePage
@@ -266,6 +288,7 @@ public class GuidePage {
      * 参数 shape - 高亮区域形状，默认 HighLightShape.RECTANGLE
      * 参数 round -  圆角矩形的圆角弧度，只在 shape 为 HighLightShape.ROUND_RECTANGLE 时有效，默认 0.0 
      * 返回 GuidePage - 当前引导页实例
+     * 起始版本： 13
      */
     public func addHighLight(rectF: RectF, shape!: HighLightShape , round!: Float64): GuidePage
 
@@ -278,6 +301,7 @@ public class GuidePage {
      * 参数 padding - 高亮区域边缘相对于组件实际区域的边距（该属性只针对高亮区域为组件时有效，默认 0.0
      * 参数 options - 额外参数，默认  Option<HighLightOptions>.None
      * 返回 GuidePage - 当前引导页实例
+     * 起始版本： 13
      */
     public func addHighLightWithOptions(componentId: String, shape!: HighLightShape,
         round!: Float64, padding!: Float64, options!: ?HighLightOptions): GuidePage
@@ -290,6 +314,7 @@ public class GuidePage {
      * 参数 round - 圆角矩形的圆角弧度，只在 shape 为 HighLightShape.ROUND_RECTANGLE 时有效，默认 0.0
      * 参数 options - 额外参数，默认 Option<HighLightOptions>.None
      * 返回 GuidePage - 当前引导页实例
+     * 起始版本： 13
      */
     public func addHighLightWithOptions(rectF: RectF, shape!: HighLightShape,
         round!: Float64, options!: ?HighLightOptions): GuidePage
@@ -299,6 +324,7 @@ public class GuidePage {
      *
      * 参数 backgroundColor - 背景色，默认：0xb2000000
      * 返回 GuidePage - 当前引导页实例
+     * 起始版本： 13
      */
     public func setBackgroundColor(backgroundColor: UInt32): GuidePage
 
@@ -306,6 +332,7 @@ public class GuidePage {
      * 获取引导页蒙版背景色
      *
      * 返回 - 引导页蒙版背景色
+     * 起始版本： 13
      */
     public func getBackgroundColor(): UInt32
 
@@ -314,6 +341,7 @@ public class GuidePage {
      *
      * 参数 enterAnimation - 引导页进入动画，参考 cangjieUI AnimatorOptions 配置
      * 返回 GuidePage - 当前引导页实例
+     * 起始版本： 13
      */
     public func setEnterAnimation(enterAnimation: ?AnimatorOptions): GuidePage
 
@@ -321,6 +349,7 @@ public class GuidePage {
      * 获取引导页进入动画参数
      *
      * 返回 - 引导页进入动画
+     * 起始版本： 13
      */
     public func getEnterAnimation(): ?AnimatorOptions
 
@@ -329,6 +358,7 @@ public class GuidePage {
      *
      * 参数 exitAnimation - 引导页的退出动画，参考 cangjieUI AnimatorOptions 配置
      * 返回 GuidePage - 当前引导页实例
+     * 起始版本： 13
      */
     public func setExitAnimation(exitAnimation: ?AnimatorOptions): GuidePage
 
@@ -336,6 +366,7 @@ public class GuidePage {
      * 获取引导页退出动画
      *
      * 返回 - 引导页退出动画
+     * 起始版本： 13
      */
     public func getExitAnimation(): ?AnimatorOptions
 
@@ -344,6 +375,7 @@ public class GuidePage {
      *
      * 参数 everywhereCancelable - 是否支持点击任意位置切换下一页或移除，默认 true
      * 返回 GuidePage - 当前引导页实例
+     * 起始版本： 13
      */
     public func setEverywhereCancelable(everywhereCancelable: Bool): GuidePage
 
@@ -351,6 +383,7 @@ public class GuidePage {
      * 获取当前引导页是否支持点击任意位置切换下一页或移除
      *
      * 返回 - 是否支持点击任意位置切换下一页或移除
+     * 起始版本： 13
      */
     public func isEverywhereCancelable(): Bool
 
@@ -358,6 +391,7 @@ public class GuidePage {
      * 获取当前引导页是否有高亮区域
      *
      * 返回 - 当前引导页是否有高亮区域
+     * 起始版本： 13
      */
     public func isEmpty(): Bool
 
@@ -365,6 +399,7 @@ public class GuidePage {
      * 获取当前引导页中所有高亮对象集合
      *
      * 返回 - 高亮区域对象集合
+     * 起始版本： 13
      */
     public func getHighLights(): ArrayList<HighLight>
 
@@ -373,6 +408,7 @@ public class GuidePage {
      *
      * 参数 indicator - 引导层插槽，对应 @Builder 注解修饰的布局,必传
      * 返回 GuidePage - 当前引导页实例
+     * 起始版本： 13
      */
     public func setHighLightIndicator(indicator: ?(CustomView) -> ViewBuilder): GuidePage
 }
@@ -395,6 +431,7 @@ public class RectF {
      * 参数 top - 上边相对父组件的坐标，默认 0.0，若值小于 0.0 ，默认 0.0
      * 参数 right - 右侧相对父组件的坐标，默认 0.0，若值小于 0.0 ，默认 0.0
      * 参数 bottom - 底部相对父组件的坐标，默认 0.0，若值小于 0.0 ，默认 0.0
+     * 起始版本： 13
      */
     public init(left: Float64, top!: Float64, right!: Float64, bottom!: Float64)
     
@@ -402,6 +439,7 @@ public class RectF {
      * 获取矩形中心点 X 轴坐标
      *
      * 返回 - x 坐标
+     * 起始版本： 13
      */
     public func getCenterX(): Float64
 
@@ -409,6 +447,7 @@ public class RectF {
      * 获取矩形中心点 Y 轴坐标
      *
      * 返回 - Y 坐标
+     * 起始版本： 13
      */
     public func getCenterY(): Float64
 
@@ -416,6 +455,7 @@ public class RectF {
      * 获取矩形的宽
      *
      * 返回 - 矩形区域的宽
+     * 起始版本： 13
      */
     public func getWidth(): Float64
 
@@ -423,6 +463,7 @@ public class RectF {
      * 获取矩形的高
      *
      * 返回 - 矩形区域的高
+     * 起始版本： 13
      */
     public func getHeight(): Float64 
 
@@ -439,6 +480,7 @@ public class HighLightOptionsBuilder {
 
     /**
      * 高亮区域的额外配置构建初始化
+     * 起始版本： 13
      */
     public init()
 
@@ -447,6 +489,7 @@ public class HighLightOptionsBuilder {
      *
      * 参数 listener - 点击事件回调
      * 返回 - 额外配置构建类
+     * 起始版本： 13
      */
     public func setOnClickListener(listener: ?OnClickListener): HighLightOptionsBuilde
 
@@ -455,6 +498,7 @@ public class HighLightOptionsBuilder {
      *
      * 参数 listener - 重绘高亮区域图形的监听
      * 返回 - 额外配置构建类
+     * 起始版本： 13
      */
     public func setOnHighLightDrewListener(listener: ?OnHighLightDrewListener): HighLightOptionsBuilder
 
@@ -463,6 +507,7 @@ public class HighLightOptionsBuilder {
      *
      * 参数 isFetchLocation - 是否每次显示引导页都重新获取组件坐标，默认 false
      * 返回 - 额外配置构建类
+     * 起始版本： 13
      */
     public func isFetchLocationEveryTime(isFetchLocation: Bool): HighLightOptionsBuilder
 
@@ -470,6 +515,7 @@ public class HighLightOptionsBuilder {
      * 获取高亮区域的额外配置项
      *
      * 返回 - 额外配置构建类
+     * 起始版本： 13
      */
     public func build(): HighLightOptions
 }
@@ -487,6 +533,7 @@ public interface OnClickListener {
      * 高亮区域的点击事件
      *
      * 返回 - Unit
+     * 起始版本： 13
      */
     func onClick(): Unit
 }
@@ -504,6 +551,7 @@ public interface OnHighLightDrewListener {
      *
      * 参数 canvasContext2d - 画布控制上下文，使用方式参考 cangjie UI API 介绍
      * 参数 rectF - 高亮区域
+     * 起始版本： 13
      */
     func onHighLightDrew(canvasContext2d: CanvasRenderingContext2D, rectF: RectF): Unit
 }
@@ -514,6 +562,7 @@ public interface OnHighLightDrewListener {
 高亮图形样式
 
 ```cangjie
+// 起始版本： 13
 public enum HighLightShape {
     | CIRCLE // 圆形
     | RECTANGLE // 矩形
@@ -527,7 +576,9 @@ public enum HighLightShape {
 
 高亮引导页组件
 
+
 ```cangjie
+// 起始版本： 13
 @Component
 public class HighLightGuideComponent {
     

@@ -1,7 +1,3 @@
-/*
- * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
- */
-
 package ohos_app_cangjie_entry
 
 import highlightguide.*
@@ -14,6 +10,7 @@ import ohos.component.*
 import ohos.state_manage.*
 import ohos.state_macro_manage.*
 import ohos.hilog.Hilog
+internal import ohos.resource_manager.*
 
 @Entry
 @Component
@@ -33,7 +30,7 @@ class EntryView {
             Stack() {
                 HighLightGuideComponent(
                     highLightContainer: this.HighLightComponent,
-                    currentHLIndicator: unsafe {zeroValue<(CustomView) -> ViewBuilder>()},
+                    currentHLIndicator: this.currentHLIndicator,
                     builder: this.builder,
                     globalContext: globalAbilityContext,
                     onReady: {
@@ -43,6 +40,9 @@ class EntryView {
             }
         }.width(100.percent)
     }
+
+    @Builder
+    private func currentHLIndicator() {}
 
     @Builder
     private func HighLightComponent() {
@@ -87,3 +87,4 @@ class EntryView {
         Image(@r(app.media.icon)).width(300.px).height(300.px).position(x: 40, y: 100)
     }
 }
+

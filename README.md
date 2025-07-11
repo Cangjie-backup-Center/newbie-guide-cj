@@ -3,9 +3,9 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v1.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.53.20-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v1.0.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-NA-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
@@ -30,20 +30,20 @@ newbie-guide-cj 高亮型新手引导组件，通过高亮区域与蒙版背景�
 ### 源码目录
 
 ```shell
-├─AppScope
-├─doc            # API文档和使用手册存放目录                   
-├─entry          # 示例代码文件夹                  
-├─highlightguide # highlightguide 库源目录                  
-│  └─src
-│      └─main
-│          ├─cangjie
-│          │  └─src                                     
-│          │      ├─core                         # 高亮引导页组件控制器及通用配置构造类
-│          │      ├─model                        # 用于构建高亮引导页组件的数据模型,引导页组件的高亮区域点击事件监听、显示/移除监听、页面切换监听、高亮区域重绘监听
-│          │      ├─highlight_guide_component.cj # 高亮引导页组件
-│          └─resources
-├─hvigor     # 构建工具目录
-├─README.md  # newbie-guide-cj 介绍及使用说明
+├─ AppScope
+├─ doc            # API文档和使用手册存放目录                   
+├─ entry          # 示例代码文件夹                  
+├─ highlightguide # highlightguide 库源目录                  
+│  └─ src
+│      └─ main
+│          ├─ cangjie
+│          │  └─ src                                     
+│          │      ├─ core                         # 高亮引导页组件控制器及通用配置构造类
+│          │      ├─ model                        # 用于构建高亮引导页组件的数据模型,引导页组件的高亮区域点击事件监听、显示/移除监听、页面切换监听、高亮区域重绘监听
+│          │      └─ highlight_guide_component.cj # 高亮引导页组件
+│          └─ resources
+├─ hvigor     # 构建工具目录
+└─ README.md  # newbie-guide-cj 介绍及使用说明
 ```
 ## 接口说明
 
@@ -71,13 +71,13 @@ newbie-guide-cj 高亮型新手引导组件，通过高亮区域与蒙版背景�
     4. 修改自身应用 entry/src/main/cangjie 下的 cjpm.toml 文件，在 [dependencies] 字段下添加:
        ```toml
        [dependencies]
-           highlightguide = {path = "../../../../highlightguide/src/main/cangjie", version = "1.0.0"}
+           highlightguide = {path = "../highlightguide", version = "1.0.0"}
        ```
        或者
         ```toml
        [dependencies]
             [dependencies.highlightguide]
-                path = "../../../../highlightguide/src/main/cangjie"
+                path = "../highlightguide"
                 version = "1.0.0"
        ```
     5. 在项目中使用 import highlightguide.* 引用 highlightguide 项目
@@ -96,13 +96,13 @@ newbie-guide-cj 高亮型新手引导组件，通过高亮区域与蒙版背景�
     2. 修改自身应用 entry/src/main/cangjie 下的 cjpm.toml 文件，添加依赖
     ```toml
     [dependencies]
-        highlightguide = {path = "../../../../third-party/newbie-guide-cj/highlightguide/src/main/cangjie", version = "1.0.0"}
+        highlightguide = {path = "../third-party/newbie-guide-cj/highlightguide", version = "1.0.0"}
      ```
     或者
    ```toml
     [dependencies]
         [dependencies.highlightguide]
-            path = "../../../../third-party/newbie-guide-cj/highlightguide/src/main/cangjie"
+            path = "../third-party/newbie-guide-cj/highlightguide"
             version = "1.0.0"
    ```
     3. 在项目中使用 highlightguide 组件
@@ -228,8 +228,9 @@ class MainAbility <: Ability {
 
 在下述版本验证通过：
 
-    DevEco Studio 5.0.13.200
-    Cangjie Support Plugin 5.0.13.200
+    DevEco Studio 5.1.0.828SP1
+    Cangjie Support Plugin 5.1.0.828
+    Cangjie Compiler: 1.0.0
 
 ## 开源协议
 

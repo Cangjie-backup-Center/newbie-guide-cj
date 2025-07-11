@@ -1,9 +1,10 @@
 {
-  "name": "highlightguide",
+  "name": "@cangjie-tpc/newbieguide",
   "version": "1.0.0",
-  "description": "Please describe the basic information.",
+  "description": "newbie-guide-cj 高亮型新手引导组件，通过高亮区域与蒙版背景的明暗度对比，使用户快速锁定重点功能，快速掌握应用基本使用方法。",
   "main": "",
-  "author": "",
+  "author": "cangjie-tpc",
+  "types": "./Index.d.ets",
   "license": "Apache-2.0",
   "dependencies": {
   }

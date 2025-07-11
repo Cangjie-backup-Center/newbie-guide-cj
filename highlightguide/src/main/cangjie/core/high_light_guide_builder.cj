@@ -61,7 +61,7 @@ public class HighLightGuideBuilder {
      * @returns 引导页组件的配置项
      */
     public func addGuidePage(page: GuidePage): HighLightGuideBuilder {
-        this.guidePages.append(page)
+        this.guidePages.add(page)
         return this
     }
 

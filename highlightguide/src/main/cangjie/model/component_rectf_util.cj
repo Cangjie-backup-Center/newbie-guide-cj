@@ -6,7 +6,7 @@ package highlightguide.model
 import ohos.component.*
 import ohos.base.*
 import std.convert.*
-import encoding.json.*
+import stdx.encoding.json.*
 
 public class ComponentRectFUtil {
     /**

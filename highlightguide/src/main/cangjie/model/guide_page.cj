@@ -47,7 +47,7 @@ public class GuidePage {
         round!: Float64 = 0.0, padding!: Float64 = 0.0): GuidePage {
         let highLightInfo: HighLight = HighLightInfoOfComponent(highLight, shape, round: round, padding: padding)
 
-        this.highLights.append(highLightInfo)
+        this.highLights.add(highLightInfo)
         return this
     }
     /**
@@ -60,7 +60,7 @@ public class GuidePage {
     public func addHighLight(rectF: RectF, shape!: HighLightShape = HighLightShape.RECTANGLE, round!: Float64 = 0.0): GuidePage {
         let highLightInfo: HighLight = HighLightInfoOfRectF(rectF, shape, round: round)
 
-        this.highLights.append(highLightInfo)
+        this.highLights.add(highLightInfo)
         return this
     }
 
@@ -81,7 +81,7 @@ public class GuidePage {
             highLightInfo.setOptions(options)
         }
 
-        this.highLights.append(highLightInfo)
+        this.highLights.add(highLightInfo)
         return this
     }
 
@@ -99,7 +99,7 @@ public class GuidePage {
         if (let Some(options) <- options) {
             highLightInfo.setOptions(options)
         }
-        this.highLights.append(highLightInfo)
+        this.highLights.add(highLightInfo)
         return this
     }
 
