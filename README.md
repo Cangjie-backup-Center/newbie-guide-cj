@@ -36,11 +36,10 @@ newbie-guide-cj 高亮型新手引导组件，通过高亮区域与蒙版背景�
 ├─ highlightguide # highlightguide 库源目录                  
 │  └─ src
 │      └─ main
-│          ├─ cangjie
-│          │  └─ src                                     
-│          │      ├─ core                         # 高亮引导页组件控制器及通用配置构造类
-│          │      ├─ model                        # 用于构建高亮引导页组件的数据模型,引导页组件的高亮区域点击事件监听、显示/移除监听、页面切换监听、高亮区域重绘监听
-│          │      └─ highlight_guide_component.cj # 高亮引导页组件
+│          ├─ cangjie                                 
+│          │   ├─ core                         # 高亮引导页组件控制器及通用配置构造类
+│          │   ├─ model                        # 用于构建高亮引导页组件的数据模型,引导页组件的高亮区域点击事件监听、显示/移除监听、页面切换监听、高亮区域重绘监听
+│          │   └─ highlight_guide_component.cj # 高亮引导页组件
 │          └─ resources
 ├─ hvigor     # 构建工具目录
 └─ README.md  # newbie-guide-cj 介绍及使用说明
@@ -68,7 +67,7 @@ newbie-guide-cj 高亮型新手引导组件，通过高亮区域与蒙版背景�
         }
       }
       ```
-    4. 修改自身应用 entry/src/main/cangjie 下的 cjpm.toml 文件，在 [dependencies] 字段下添加:
+    4. 修改自身应用 entry 下的 cjpm.toml 文件，在 [dependencies] 字段下添加:
        ```toml
        [dependencies]
            highlightguide = {path = "../highlightguide", version = "1.0.0"}
@@ -78,7 +77,6 @@ newbie-guide-cj 高亮型新手引导组件，通过高亮区域与蒙版背景�
        [dependencies]
             [dependencies.highlightguide]
                 path = "../highlightguide"
-                version = "1.0.0"
        ```
     5. 在项目中使用 import highlightguide.* 引用 highlightguide 项目
        ```cangjie
@@ -93,7 +91,7 @@ newbie-guide-cj 高亮型新手引导组件，通过高亮区域与蒙版背景�
     > cd third-party
     > git submodule add "https://gitcode.com/Cangjie-TPC/newbie-guide-cj.git"
     ```
-    2. 修改自身应用 entry/src/main/cangjie 下的 cjpm.toml 文件，添加依赖
+    2. 修改自身应用 entry 下的 cjpm.toml 文件，添加依赖
     ```toml
     [dependencies]
         highlightguide = {path = "../third-party/newbie-guide-cj/highlightguide", version = "1.0.0"}
