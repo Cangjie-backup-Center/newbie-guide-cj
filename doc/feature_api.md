@@ -491,7 +491,7 @@ public class HighLightOptionsBuilder {
      * 返回 - 额外配置构建类
      * 起始版本： 13
      */
-    public func setOnClickListener(listener: ?OnClickListener): HighLightOptionsBuilde
+    public func setOnClickListener(listener: ?OnClickListener): HighLightOptionsBuilder
 
     /**
      * 为高亮区域添加重绘监听
