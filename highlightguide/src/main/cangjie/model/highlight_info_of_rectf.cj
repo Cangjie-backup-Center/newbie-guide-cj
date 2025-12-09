@@ -3,8 +3,6 @@
  */
 package highlightguide.model
 
-import std.math.*
-
 public class HighLightInfoOfRectF <: HighLight {
     private var rectF: ?RectF = None
     private var shape: HighLightShape = HighLightShape.RECTANGLE

@@ -3,9 +3,6 @@
  */
 package highlightguide.model
 
-import std.math.*
-import ohos.hilog.*
-
 public class HighLightInfoOfComponent <: HighLight {
     private var rectF: ?RectF = None
     private var componentId: String = ""

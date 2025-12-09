@@ -7,7 +7,6 @@ import ohos.component.*
 import ohos.base.*
 import std.convert.*
 import stdx.encoding.json.*
-import ohos.hilog.Hilog
 
 public class ComponentRectFUtil {
     /**

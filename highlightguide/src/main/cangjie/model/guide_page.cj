@@ -5,10 +5,7 @@ package highlightguide.model
 
 import ohos.animator.*
 import std.collection.{ArrayList}
-import ohos.base.*
 import ohos.component.*
-import ohos.state_manage.*
-import ohos.state_macro_manage.*
 
 public class GuidePage {
     // 是否点击任意位置切换到下一页，如果没有下一页，则移除
