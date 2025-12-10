@@ -6,7 +6,7 @@
 <img alt="" src="https://img.shields.io/badge/release-v1.0.2-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v1.0.3-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-90.5-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjcov-90.5%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
 
@@ -69,8 +69,9 @@ newbie-guide-cj 高亮型新手引导组件，通过高亮区域与蒙版背景�
       ```
     4. 修改自身应用 entry 下的 cjpm.toml 文件，在 [dependencies] 字段下添加:
        ```toml
-       [dependencies]
-           highlightguide = {path = "../highlightguide", version = "1.0.0"}
+        [dependencies]
+            [dependencies.highlightguide]
+                path = "${cangjie_tpc_highlightguide}"
        ```
        或者
         ```toml
@@ -94,14 +95,13 @@ newbie-guide-cj 高亮型新手引导组件，通过高亮区域与蒙版背景�
     2. 修改自身应用 entry 下的 cjpm.toml 文件，添加依赖
     ```toml
     [dependencies]
-        highlightguide = {path = "../third-party/newbie-guide-cj/highlightguide", version = "1.0.0"}
+        highlightguide = {path = "../third-party/newbie-guide-cj/highlightguide"}
      ```
     或者
    ```toml
     [dependencies]
         [dependencies.highlightguide]
             path = "../third-party/newbie-guide-cj/highlightguide"
-            version = "1.0.0"
    ```
     3. 在项目中使用 highlightguide 组件
        ```cangjie
@@ -227,6 +227,7 @@ class MainAbility <: Ability {
 在下述版本验证通过：
 
     DevEco Studio 5.1.1 Release(5.1.1.840)
+    SdkVersion需使用支持19及以上版本
 
 ## 开源协议
 
